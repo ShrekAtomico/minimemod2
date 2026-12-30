@@ -17,9 +17,15 @@ import net.minecraft.util.Identifier;
 import net.minecraft.util.hit.BlockHitResult;
 import net.minecraft.util.hit.HitResult;
 import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.math.Vec3d;
+import net.minecraft.util.hit.EntityHitResult;
+import net.minecraft.entity.mob.MobEntity;
+import net.minecraft.entity.projectile.ProjectileUtil;
 
 public class MiniMeMod implements ModInitializer {
     public static final Identifier BREAK_PACKET = new Identifier("minime", "break_block");
+
+    public static final Identifier ATTACK_PACKET = new Identifier("minime", "attack");
 
     public static final EntityType<MiniMeEntity> MINI_ME = Registry.register(
             Registries.ENTITY_TYPE, new Identifier("minime", "mini_me"),
@@ -38,6 +44,21 @@ public class MiniMeMod implements ModInitializer {
         ItemGroupEvents.modifyEntriesEvent(ItemGroups.COMBAT).register(entries -> entries.add(GUN));
         ServerPlayNetworking.registerGlobalReceiver(BREAK_PACKET,
                 (server, player, handler, buf, sender) -> server.execute(() -> orderBreak(player)));
+        ServerPlayNetworking.registerGlobalReceiver(ATTACK_PACKET,
+                (server, player, handler, buf, sender) -> server.execute(() -> orderAttack(player)));
+    }
+
+    private static void orderAttack(ServerPlayerEntity player) {
+        Vec3d start = player.getEyePos();
+        Vec3d reach = player.getRotationVector().multiply(32.0);
+        EntityHitResult hit = ProjectileUtil.raycast(player, start, start.add(reach),
+                player.getBoundingBox().stretch(reach).expand(1.0),
+                e -> e instanceof MobEntity && !(e instanceof MiniMeEntity) && e.isAlive(), 32.0 * 32.0);
+        if (hit == null || !(hit.getEntity() instanceof MobEntity target) || !player.canSee(target)) return;
+        for (MiniMeEntity mini : player.getServerWorld().getEntitiesByClass(MiniMeEntity.class,
+                player.getBoundingBox().expand(48), m -> m.isOwnedBy(player))) {
+            mini.orderAttack(target);
+        }
     }
 
     // manda as suas miniaturas quebrarem o bloco que você está olhando
