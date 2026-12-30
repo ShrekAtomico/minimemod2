@@ -195,7 +195,7 @@ public class MiniMeEntity extends PathAwareEntity {
     }
 
     @Override
-    protected void damageArmor(DamageSource source, float amount) {
+   public void damageArmor(DamageSource source, float amount) {
         int wear = Math.max(1, (int) (amount / 4));
         for (EquipmentSlot slot : new EquipmentSlot[]{EquipmentSlot.HEAD, EquipmentSlot.CHEST,
                 EquipmentSlot.LEGS, EquipmentSlot.FEET}) {
