@@ -1,7 +1,1 @@
-pluginManagement {
-    repositories {
-        maven { url = 'https://maven.fabricmc.net/' }
-        gradlePluginPortal()
-    }
-}
-rootProject.name = 'minime'
+rootProject.name = 'chaos-blocks'

@@ -1,0 +1,19 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="MIT"
+issueTrackerURL="https://github.com/example/chaos-blocks/issues"
+[[mods]]
+modId="chaosblocks"
+version="1.0.0"
+displayName="Chaos Blocks"
+authors="Claude"
+description='''
+Toda vez que você quebra um bloco, TODOS os blocos daquele tipo nos chunks carregados viram outro bloco totalmente aleatório!
+'''
+
+[[dependencies.chaosblocks]]
+modId="forge"
+mandatory=true
+versionRange="[47,)"
+ordering="NONE"
+side="BOTH"
