@@ -10,6 +10,7 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.common.ForgeConfigSpec;
 import net.minecraftforge.common.MinecraftForge;
@@ -180,7 +181,7 @@ public class ChaosBlocksMod {
         }
     }
 
-    private void applyChaosToLoadedChunks(Level level, Block originalBlock, BlockState newState, var player) {
+    private void applyChaosToLoadedChunks(Level level, Block originalBlock, BlockState newState, Player player) {
         var chunkSource = level.getChunkSource();
         var loadedChunks = chunkSource.chunkMap.getChunks();
 
@@ -224,7 +225,7 @@ public class ChaosBlocksMod {
         }
     }
 
-    private void applyChaosToPlayerChunk(Level level, Block originalBlock, BlockState newState, var player) {
+    private void applyChaosToPlayerChunk(Level level, Block originalBlock, BlockState newState, Player player) {
         if (player == null) return;
 
         BlockPos playerPos = player.blockPosition();
