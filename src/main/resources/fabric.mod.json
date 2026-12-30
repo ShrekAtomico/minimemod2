@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "id": "minime",
+  "version": "1.0.0",
+  "name": "Arma Mini-Eu",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["com.exemplo.minime.MiniMeMod"],
+    "client": ["com.exemplo.minime.client.MiniMeClient"]
+  },
+  "depends": { "minecraft": "1.20.1", "fabricloader": ">=0.15.0", "fabric-api": "*", "java": ">=17" }
+}
